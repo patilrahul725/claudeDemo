@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script>
+    const DEFAULT_DATE = "{{ today }}";
+</script>
+
+<div class="date-selector">
+    <label for="date-picker">Select date</label>
+    <input type="text" id="date-picker" class="datepicker-input" readonly>
+    <span class="selected-date-display"></span>
+</div>
+
+<div class="calendar-header">
+    <h2 id="calendar-title"></h2>
+    <span id="event-count" class="badge">0 events</span>
+</div>
+
+<div id="events-container" class="events-timeline" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
